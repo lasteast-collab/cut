@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+desktop/app/
+desktop/dist/
+web/testmedia
+.DS_Store
+web/testmedia

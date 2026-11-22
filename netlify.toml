@@ -1,0 +1,25 @@
+[build]
+  publish = "web"
+  functions = "netlify/functions"
+  command = "echo 'static site — no build step'"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/download"
+  to = "/download.html"
+  status = 200
+
+[[headers]]
+  for = "/ml/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/lib/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/*.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"

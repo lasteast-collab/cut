@@ -1,0 +1,14 @@
+{
+  "name": "lasteast-cut-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lasteast Cut — online editor + Netlify functions (Lasteast Cloud AI)",
+  "type": "module",
+  "scripts": {
+    "serve": "npx --yes http-server web -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "openai": "^7.62.0"
+  }
+}

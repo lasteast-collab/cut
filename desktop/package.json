@@ -1,0 +1,35 @@
+{
+  "name": "lasteast-cut",
+  "productName": "Lasteast Cut",
+  "version": "1.0.0",
+  "description": "Lasteast Cut — professional AI-powered video & audio editor",
+  "author": "Lasteast",
+  "homepage": "https://lasteast-cut.netlify.app",
+  "main": "main.cjs",
+  "scripts": {
+    "sync": "node scripts/sync-web.cjs",
+    "start": "npm run sync && electron .",
+    "dist": "npm run sync && electron-builder --publish never",
+    "dist:win": "npm run sync && electron-builder --win --publish never",
+    "dist:mac": "npm run sync && electron-builder --mac --publish never",
+    "dist:linux": "npm run sync && electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "app.lasteast.cut",
+    "productName": "Lasteast Cut",
+    "copyright": "© Lasteast",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.cjs", "preload.cjs", "app/**/*", "package.json"],
+    "asar": true,
+    "fileAssociations": [{ "ext": "lcut", "name": "Lasteast Cut Project", "role": "Editor" }],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "Lasteast-Cut-Setup.${ext}", "shortcutName": "Lasteast Cut" },
+    "portable": { "artifactName": "Lasteast-Cut-Portable.${ext}" },
+    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }, { "target": "zip", "arch": ["universal"] }], "category": "public.app-category.video", "icon": "build/icon.png", "artifactName": "Lasteast-Cut-mac.${ext}", "hardenedRuntime": true, "gatekeeperAssess": false },
+    "linux": { "target": ["AppImage", "deb"], "category": "AudioVideo", "icon": "build/icon.png", "artifactName": "Lasteast-Cut-linux.${ext}", "maintainer": "Lasteast" }
+  }
+}
