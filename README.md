@@ -2,7 +2,7 @@
 
 # Lasteast Cut
 
-Professional AI-powered video & audio editor — **online** at [lasteast-cut.netlify.app](https://lasteast-cut.netlify.app) and as a **desktop app** for Windows, macOS and Linux ([download](https://lasteast-cut.netlify.app/download.html)).
+Professional AI-powered video & audio editor — **online** at [lasteast-cut.netlify.app](https://lasteast-cut.netlify.app) and as a **desktop app** for Windows, macOS and Linux ([download](https://lasteast-cut.netlify.app/#download)).
 
 ## Features
 
@@ -20,7 +20,7 @@ Professional AI-powered video & audio editor — **online** at [lasteast-cut.net
 
 | Path | What |
 |---|---|
-| `web/` | The editor (plain ES modules, no build step) + `download.html` |
+| `web/` | Home page (`index.html`), the editor (`app.html`, plain ES modules, no build step), offline web-app worker |
 | `netlify/functions/ai.mjs` | Lasteast Cloud AI endpoints (Netlify AI Gateway) |
 | `desktop/` | Electron shell + electron-builder config |
 | `.github/workflows/release.yml` | Builds Windows / macOS / Linux installers on every `v*` tag and publishes a GitHub Release |

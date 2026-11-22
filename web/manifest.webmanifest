@@ -1,0 +1,15 @@
+{
+  "name": "Lasteast Cut",
+  "short_name": "Lasteast Cut",
+  "description": "Professional AI-powered video & audio editor",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07060b",
+  "theme_color": "#0b0a14",
+  "icons": [
+    { "src": "img/logo512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/logo.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ],
+  "file_handlers": [{ "action": "app.html", "accept": { "application/json": [".lcut"] } }]
+}

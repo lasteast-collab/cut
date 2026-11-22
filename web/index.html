@@ -3,17 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lasteast Cut</title>
-<meta name="description" content="Lasteast Cut — professional AI-powered video & audio editor in your browser and on desktop.">
+<title>Lasteast Cut — Edit Like a Pro. Roar Like a Lion.</title>
+<meta name="description" content="Lasteast Cut is a professional AI-powered video & audio editor. Use it free in your browser or download it for Windows, macOS and Linux.">
+<meta property="og:title" content="Lasteast Cut — professional AI-powered video & audio editor">
+<meta property="og:image" content="img/screenshot.jpg">
+<meta name="theme-color" content="#0b0a14">
 <link rel="icon" href="img/logo64.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;800&family=Montserrat:wght@400;700;900&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,500;0,800;1,500&family=Oswald:wght@400;700&family=Roboto+Mono:wght@400;600&family=Pacifico&family=Noto+Sans:wght@400;700&family=Noto+Sans+Arabic:wght@400;700;900&family=Noto+Sans+Hebrew:wght@400;700;900&family=Cairo:wght@400;700;900&family=Rubik:wght@400;700;900&family=Heebo:wght@400;700;900&family=Assistant:wght@400;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Frank+Ruhl+Libre:wght@400;700&family=JetBrains+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#0b0a14;--bg2:#100e1c;--panel:#161327;--line:#272240;--line2:#352e57;--text:#ece9f7;--dim:#a39dbf;--faint:#6f6890;--accent:#8b5cf6;--accent2:#a78bfa;--accent3:#c4b5fd;--ink:#140a2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+.disp{font-family:Archivo,Manrope,sans-serif;font-style:italic;font-weight:900;letter-spacing:-.02em}
+.acc{color:var(--accent2)}
+code{font:13px "JetBrains Mono",ui-monospace,monospace;background:#1d1835;border:1px solid var(--line2);border-radius:5px;padding:1px 6px;color:var(--accent3)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:#0b0a14d9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:68px;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;font-size:19px}
+.brand img{width:38px;height:38px;border-radius:10px}
+.brand b{font-family:Archivo,Manrope,sans-serif;font-style:italic;font-weight:800}
+.brand b+b{color:var(--accent2);margin-left:6px}
+header nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-weight:500;color:#cfc9e6}
+header nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-radius:999px;padding:14px 26px;font-size:16px;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;cursor:pointer;border:1px solid transparent;font-family:inherit}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 10px 34px #7c3aed59}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 40px #7c3aed80}
+.btn.sec{background:#151226;border-color:var(--line2);color:var(--text)}
+.btn.sec:hover{border-color:var(--accent2);transform:translateY(-2px)}
+.btn.sm{padding:9px 18px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:72px 0 40px}
+.hero::before{content:'';position:absolute;left:-15%;top:-140px;width:75%;height:640px;background:radial-gradient(closest-side,#5b21b640,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:#120f22;font-size:14px;font-weight:600;color:#d6d0ee}
+.pill b{color:var(--accent2)}
+h1{font-size:78px;line-height:1.02;margin:22px 0 26px}
+h1 .acc{display:block}
+.lead{font-size:19px;color:#c9c3e0;max-width:560px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 22px}
+.fine{color:var(--faint);font-size:14.5px;max-width:560px}
+.hero-logo{justify-self:center;width:100%;max-width:430px;filter:drop-shadow(0 30px 80px #7c3aed66);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-1deg)}}
+.shot{margin:46px auto 0;max-width:1140px;padding:0 28px}
+.shot .frame{border-radius:18px;border:1px solid var(--line2);overflow:hidden;box-shadow:0 40px 120px #000a,0 0 0 1px #ffffff08,0 0 80px #7c3aed22;background:#07060b}
+.shot img{display:block;width:100%;height:auto}
+/* sections */
+section{padding:90px 0}
+h2{font-size:40px;line-height:1.1;margin-bottom:14px}
+.sub{color:var(--dim);font-size:17px;max-width:640px;margin-bottom:34px}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* downloads */
+.os-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.os{position:relative;background:linear-gradient(180deg,#151227,#110f20);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.os.me{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 20px 60px #7c3aed2e}
+.os .me-tag{display:none;position:absolute;top:16px;right:16px;font-size:12px;font-weight:800;background:var(--accent2);color:var(--ink);padding:3px 10px;border-radius:999px}
+.os.me .me-tag{display:block}
+.os h3{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.os h3 svg{width:24px;height:24px;color:var(--accent2)}
+.os .meta{color:var(--faint);font-size:14px;margin-top:-4px}
+.os .dls{display:grid;gap:10px;margin-top:8px}
+.os .dls a{justify-content:center;width:100%}
+.os .size{font-size:13px;color:var(--faint);text-align:center;min-height:18px}
+.os .note{font-size:13.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.lighter{margin-top:20px;display:flex;align-items:center;gap:24px;padding:24px 28px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(90deg,#1a1533,#120f22 60%,#1a1135)}
+.lighter h4{font-size:18px;margin-bottom:4px}
+.lighter p{color:var(--dim);font-size:14.5px;max-width:560px}
+.lighter .hint{color:var(--faint);font-size:13px;max-width:210px;margin-left:auto}
+.release{margin-top:16px;color:var(--faint);font-size:14px}
+.release a{color:var(--accent3)}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{background:#141124;border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .2s,transform .2s}
+.f:hover{border-color:var(--line2);transform:translateY(-3px)}
+.f .ico{width:44px;height:44px;border-radius:12px;background:#221b3f;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--accent2)}
+.f .ico svg{width:22px;height:22px}
+.f h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.f p{color:var(--dim);font-size:15px}
+/* compare */
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:12px 14px;border-bottom:1px solid var(--line2)}
+td{padding:15px 14px;border-bottom:1px solid var(--line);color:var(--dim)}
+td:first-child{color:var(--text);font-weight:600;width:34%}
+td.yes{color:#c4f07a;font-weight:700}
+.after{display:flex;gap:14px;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:30px 0}
+footer .wrap{display:flex;align-items:center;gap:22px;color:var(--faint);font-size:14px;flex-wrap:wrap}
+footer .brand{font-size:16px}footer .brand img{width:28px;height:28px;border-radius:7px}
+footer .r{margin-left:auto}footer a{color:#d6d0ee}footer a:hover{color:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero-logo{max-width:260px;order:-1}h1{font-size:54px}.os-grid,.feat{grid-template-columns:1fr}.lighter{flex-direction:column;align-items:flex-start}.lighter .hint{margin-left:0;max-width:none}header nav a:not(.btn){display:none}td:first-child{width:auto}}
+@media(max-width:560px){h1{font-size:42px}h2{font-size:30px}table{font-size:13.5px}td,th{padding:10px 6px}}
+</style>
 </head>
 <body>
-<div id="app"></div>
-<script type="module" src="js/icons.js"></script>
-<script type="module" src="js/main.js"></script>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo64.png" alt=""><span><b>Lasteast</b><b>Cut</b></span></a>
+    <nav>
+      <a href="#download">Download</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Online or desktop</a>
+      <a class="btn pri sm" href="app.html">Open online</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>1.0</b> Free · AI-powered video &amp; audio editing</span>
+      <h1 class="disp">Edit like a pro.<span class="acc">Roar like a lion.</span></h1>
+      <p class="lead">Lasteast Cut is a complete video and audio studio — a multitrack timeline, color grading with scopes and LUTs, keyframes, effects and transitions, a mixing desk and an AI toolkit. Use it free in your browser or install it on your computer.</p>
+      <div class="cta">
+        <a class="btn pri" href="app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Proceed online — free</a>
+        <a class="btn sec" id="heroDl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download the app</span></a>
+      </div>
+      <p class="fine">Runs in Chrome and Edge on Windows, macOS, Linux and ChromeOS. No sign-up. Projects stay in your browser; save <code>.lcut</code>, MP4, WebM or WAV any time.</p>
+    </div>
+    <img class="hero-logo" src="img/logo512.png" alt="Lasteast Cut lion logo">
+  </div>
+  <div class="shot reveal"><div class="frame"><img src="img/screenshot.jpg" alt="The Lasteast Cut editor with a brand intro on the timeline" width="2000" height="1200"></div></div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 class="disp">Download Lasteast Cut</h2>
+    <p class="sub">The desktop app runs offline, saves exports straight to your disk and opens <code>.lcut</code> projects. Same editor, same features — builds are compiled automatically from the public GitHub repository.</p>
+    <div class="os-grid">
+      <div class="os" data-os="win">
+        <span class="me-tag">Your system</span>
+        <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Windows</h3>
+        <div class="meta">Windows 10 / 11 · 64-bit</div>
+        <div class="dls"><a class="btn pri" data-asset="Lasteast-Cut-Setup.exe">Download installer (.exe)</a><a class="btn sec" data-asset="Lasteast-Cut-Portable.exe">Portable — no install</a></div>
+        <div class="size" data-size="Lasteast-Cut-Setup.exe,Lasteast-Cut-Portable.exe"></div>
+        <div class="note">If SmartScreen appears: More info ▸ Run anyway (the app is not code-signed yet).</div>
+      </div>
+      <div class="os" data-os="mac">
+        <span class="me-tag">Your system</span>
+        <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>macOS</h3>
+        <div class="meta">macOS 12 or later · Apple silicon &amp; Intel</div>
+        <div class="dls"><a class="btn pri" data-asset="Lasteast-Cut-mac.dmg">Download disk image (.dmg)</a><a class="btn sec" data-asset="Lasteast-Cut-mac.zip">App archive (.zip)</a></div>
+        <div class="size" data-size="Lasteast-Cut-mac.dmg,Lasteast-Cut-mac.zip"></div>
+        <div class="note">Drag to Applications, then right-click ▸ Open the first time (not notarized yet).</div>
+      </div>
+      <div class="os" data-os="linux">
+        <span class="me-tag">Your system</span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>Linux</h3>
+        <div class="meta">x86-64 · Ubuntu, Fedora, Debian, Arch…</div>
+        <div class="dls"><a class="btn pri" data-asset="Lasteast-Cut-linux.AppImage">Download AppImage</a><a class="btn sec" data-asset="Lasteast-Cut-linux.deb">Debian / Ubuntu (.deb)</a></div>
+        <div class="size" data-size="Lasteast-Cut-linux.AppImage,Lasteast-Cut-linux.deb"></div>
+        <div class="note">Run <code>chmod +x Lasteast-Cut-linux.AppImage</code> then double-click it.</div>
+      </div>
+    </div>
+    <div class="lighter">
+      <div><h4>Want something lighter?</h4><p>Install the online version as an app — no installer (about 15 MB cached by your browser), its own window and icon, and it keeps working offline after the first visit. Works in Chrome and Edge on Windows, macOS, Linux and ChromeOS.</p></div>
+      <span class="hint" id="installHint">Open in Chrome or Edge, then use the install icon in the address bar.</span>
+      <button class="btn pri" id="installBtn">Proceed online</button>
+    </div>
+    <div class="release" id="release">Checking the latest release…</div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <h2 class="disp">From raw footage to final cut</h2>
+    <p class="sub">A frame-accurate GPU engine, a real mixing desk, and AI tools that run on your device — or on the providers you choose.</p>
+    <div class="feat">
+      <div class="f reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h10M3 12h18M3 18h7M16 3v6M9 15v6"/></svg></div><h3>Multitrack timeline</h3><p>Unlimited video, overlay, text and audio tracks. Split, trim, ripple, slip and slide, magnetic snapping, markers, groups, nested sequences, multicam and proxies.</p></div>
+      <div class="f reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="5"/><circle cx="16" cy="9" r="5"/><circle cx="12" cy="16" r="5"/></svg></div><h3>Color grading</h3><p>Exposure through whites and blacks, lift·gamma·gain wheels, RGB curves, HSL, .cube LUT import and export, presets, plus waveform, parade, vectorscope and histogram.</p></div>
+      <div class="f reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.6-.4z"/></svg></div><h3>Effects &amp; transitions</h3><p>Blurs, glow, lens, chromatic aberration, grain, VHS, glitch, chroma key, stabilization and 16 transitions — every value keyframeable with Bézier easing.</p></div>
+      <div class="f reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div><h3>Audio studio</h3><p>Mixer with meters, EQ, compressor, limiter, reverb, echo, pitch, noise reduction, voice isolation, LUFS normalization, auto-ducking and beat-synced cuts.</p></div>
+      <div class="f reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2M12 5v14M8 19h8"/></svg></div><h3>Titles &amp; subtitles</h3><p>Animated titles, lower thirds, karaoke and typewriter, custom fonts, SRT import and export — with proper Hebrew and Arabic right-to-left text.</p></div>
+      <div class="f reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div><h3>AI Studio</h3><p>On-device background removal, face tracking and reframing, scene and silence detection, highlights — plus captions, translation, voice and generation through your providers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2 class="disp">Online or desktop?</h2>
+    <p class="sub">The same editing tools in both. Pick whatever suits how you work.</p>
+    <table>
+      <thead><tr><th></th><th>Online (free)</th><th>Desktop app (free)</th></tr></thead>
+      <tbody>
+        <tr><td>Full editing, color, audio, export</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>On-device AI (background, faces, scenes)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Cloud AI (captions, voice, generation)</td><td>Your own provider keys</td><td>Your own provider keys</td></tr>
+        <tr><td>Where projects are saved</td><td>Your browser (save a .lcut copy to keep it)</td><td>App storage + files you save to disk</td></tr>
+        <tr><td>Works offline</td><td>After first visit (when installed as an app)</td><td class="yes">Always</td></tr>
+        <tr><td>Exports</td><td>Downloaded by your browser</td><td>Saved where you choose</td></tr>
+        <tr><td>Install size</td><td>None · ≈15 MB browser cache as an app</td><td>100–220 MB</td></tr>
+      </tbody>
+    </table>
+    <div class="after"><a class="btn pri" href="app.html">Proceed online</a><a class="btn sec" href="#download">Download</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><img src="img/logo64.png" alt=""><span><b>Lasteast</b><b>Cut</b></span></span>
+    <span>© 2026 Lasteast. Edit like a pro. Roar like a lion.</span>
+    <span class="r">Independent software · <a href="https://github.com/lasteast-collab/cut">Source on GitHub</a> · <a href="https://github.com/lasteast-collab/cut/releases">All releases</a></span>
+  </div>
+</footer>
+
+<script>
+const REPO = 'lasteast-collab/cut', base = `https://github.com/${REPO}/releases/latest/download/`;
+const ua = navigator.userAgent, plat = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
+const me = /win/.test(plat) || /Windows/.test(ua) ? 'win' : /mac/.test(plat) || /Mac OS/.test(ua) ? 'mac' : /linux|x11|cros/.test(plat) || /Linux/.test(ua) ? 'linux' : null;
+document.querySelectorAll('[data-asset]').forEach((a) => (a.href = base + a.dataset.asset));
+if (me) {
+  const card = document.querySelector(`.os[data-os="${me}"]`);
+  card.classList.add('me');
+  const hero = document.getElementById('heroDl');
+  hero.href = card.querySelector('a.pri').href;
+  hero.querySelector('span').textContent = 'Download for ' + { win: 'Windows', mac: 'macOS', linux: 'Linux' }[me];
+}
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => (r.ok ? r.json() : Promise.reject())).then((rel) => {
+  const by = new Map(rel.assets.map((a) => [a.name, a]));
+  const mb = (n) => (by.get(n) ? Math.round(by.get(n).size / 1048576) + ' MB' : null);
+  document.querySelectorAll('[data-size]').forEach((el) => {
+    const [a, b] = el.dataset.size.split(',');
+    const la = { 'Lasteast-Cut-Setup.exe': 'Installer', 'Lasteast-Cut-Portable.exe': 'Portable', 'Lasteast-Cut-mac.dmg': 'DMG', 'Lasteast-Cut-mac.zip': 'ZIP', 'Lasteast-Cut-linux.AppImage': 'AppImage', 'Lasteast-Cut-linux.deb': 'DEB' };
+    el.textContent = [a, b].filter(mb).map((n) => `${la[n]} · ${mb(n)}`).join('  ·  ');
+  });
+  document.querySelectorAll('[data-asset]').forEach((a) => { if (!by.has(a.dataset.asset)) a.style.opacity = '.45'; });
+  document.getElementById('release').innerHTML = `Latest release: <b>${rel.name || rel.tag_name}</b> · ${new Date(rel.published_at).toLocaleDateString()} · <a href="${rel.html_url}">release notes</a> · <a href="https://github.com/${REPO}/releases">all versions</a>`;
+}).catch(() => { document.getElementById('release').innerHTML = `Builds are published on <a href="https://github.com/${REPO}/releases">GitHub Releases</a>.`; });
+// install as app (PWA)
+let deferred = null;
+const ib = document.getElementById('installBtn');
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; ib.textContent = 'Install as app'; document.getElementById('installHint').textContent = 'Adds Lasteast Cut to your apps — opens in its own window.'; });
+ib.onclick = async () => { if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; ib.textContent = 'Proceed online'; } else location.href = 'app.html'; };
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+// reveal on scroll
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
 </body>
 </html>

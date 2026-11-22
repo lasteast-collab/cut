@@ -15,7 +15,7 @@ function create() {
     icon: path.join(__dirname, 'app', 'img', 'logo512.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, backgroundThrottling: false },
   });
-  win.loadURL('lcut://app/index.html');
+  win.loadURL('lcut://app/app.html');
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('lcut://')) return { action: 'allow' };
     shell.openExternal(url); return { action: 'deny' };

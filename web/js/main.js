@@ -148,7 +148,7 @@ export async function downloadDialog() {
   const body = h('div', { class: 'dl-dialog' },
     h('div', { class: 'dl-hero' }, h('img', { src: 'img/logo.png' }), h('div', {}, h('h3', {}, 'Lasteast Cut for desktop'), h('p', { class: 'muted' }, 'The same editor as a native app — works offline, opens .lcut projects and saves exports straight to disk.'))),
     h('div', { class: 'dl-grid' }, cards), info);
-  modal('Download Lasteast Cut', body, [{ label: 'All downloads & install notes', value: 'page' }, { label: 'Close', primary: true }], { wide: true }).then((v) => { if (v === 'page') window.open('download.html', '_blank'); });
+  modal('Download Lasteast Cut', body, [{ label: 'All downloads & install notes', value: 'page' }, { label: 'Close', primary: true }], { wide: true }).then((v) => { if (v === 'page') window.open('./#download', '_blank'); });
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
     if (!r.ok) throw new Error(r.status);

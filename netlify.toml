@@ -8,8 +8,8 @@
 
 [[redirects]]
   from = "/download"
-  to = "/download.html"
-  status = 200
+  to = "/#download"
+  status = 301
 
 [[headers]]
   for = "/ml/*"
