@@ -29,6 +29,7 @@ function layout() {
       h('button', { class: 'tb', title: 'Play / Pause (Space)', onclick: toggle }, h('i', { class: 'ic ic-play', id: 'mbPlay' }))),
     h('span', { class: 'grow' }),
     h('div', { class: 'ws-tabs' }, ['Edit', 'Color', 'Audio', 'AI'].map((w) => h('button', { class: 'ws' + (store.get('ws', 'Edit') === w ? ' on' : ''), onclick: () => workspace(w) }, w))),
+    window.LC_DESKTOP ? null : h('button', { class: 'btn dl-app', title: 'Download Lasteast Cut for Windows, macOS or Linux', onclick: downloadDialog }, h('i', { class: 'ic ic-download' }), h('span', {}, 'Download app')),
     h('button', { class: 'btn ghost', title: 'Save project (Ctrl+S)', onclick: () => saveProject() }, h('i', { class: 'ic ic-save' }), 'Save'),
     h('button', { class: 'btn primary', title: 'Export (Ctrl+E)', onclick: exportDialog }, h('i', { class: 'ic ic-export' }), 'Export'));
   const left = h('aside', { class: 'panel left', id: 'pLeft' });
@@ -115,7 +116,7 @@ function openMenu(e, name) {
       ['Preview: full resolution', () => setPreview(1), S.previewScale === 1], ['Preview: 1/2', () => setPreview(0.5), S.previewScale === 0.5], ['Preview: 1/4', () => setPreview(0.25), S.previewScale === 0.25],
       ['Use proxies', () => { S.useProxies = !S.useProxies; bus.emit('sources'); bus.emit('render'); }, S.useProxies],
     ],
-    Help: [['Keyboard shortcuts', () => { S.sel.clear(); bus.emit('select'); }], ['AI Studio settings', () => import('./ai.js').then((m) => m.settings())], ['Download desktop app', () => window.open('download.html', '_blank')], ['About Lasteast Cut', about]],
+    Help: [['Keyboard shortcuts', () => { S.sel.clear(); bus.emit('select'); }], ['AI Studio settings', () => import('./ai.js').then((m) => m.settings())], ['Download desktop app…', downloadDialog], ['About Lasteast Cut', about]],
   }[name];
   import('./timeline.js').then(({ menu }) => menu(ev, items));
 }
@@ -125,6 +126,38 @@ function about() {
     h('p', { class: 'tiny muted' }, 'Engine: WebGL2 compositor · Web Audio · WebCodecs (mediabunny) · MediaPipe on-device ML.'),
     h('p', { class: 'tiny muted' }, 'Runtime: ' + (window.LC_DESKTOP ? 'Desktop (Electron)' : window.claude ? 'Claude artifact' : 'Web')),
     h('p', {}, h('a', { href: 'https://github.com/lasteast-collab/cut', target: '_blank' }, 'github.com/lasteast-collab/cut'))));
+}
+
+// ---------------------------------------------------------------- desktop downloads
+const REPO = 'lasteast-collab/cut';
+const OSES = [
+  { id: 'win', name: 'Windows', meta: 'Windows 10 / 11 · 64-bit', files: [['Lasteast-Cut-Setup.exe', 'Installer (.exe)', 'recommended'], ['Lasteast-Cut-Portable.exe', 'Portable (.exe)', 'no install']], note: 'If SmartScreen warns you, click More info › Run anyway.' },
+  { id: 'mac', name: 'macOS', meta: 'macOS 12+ · Apple silicon & Intel', files: [['Lasteast-Cut-mac.dmg', 'Disk image (.dmg)', 'universal'], ['Lasteast-Cut-mac.zip', 'App archive (.zip)', '']], note: 'First launch: right-click the app in Applications › Open.' },
+  { id: 'linux', name: 'Linux', meta: 'x64 · Ubuntu, Debian, Fedora, Arch', files: [['Lasteast-Cut-linux.AppImage', 'AppImage', 'any distro'], ['Lasteast-Cut-linux.deb', 'Debian / Ubuntu (.deb)', '']], note: 'AppImage: chmod +x, then run it.' },
+];
+function detectOS() { const ua = navigator.userAgent, p = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase(); return /win/.test(p) || /Windows/.test(ua) ? 'win' : /mac/.test(p) || /Mac OS/.test(ua) ? 'mac' : /linux|x11|cros/.test(p) || /Linux/.test(ua) ? 'linux' : 'win'; }
+export async function downloadDialog() {
+  const me = detectOS();
+  const base = `https://github.com/${REPO}/releases/latest/download/`;
+  const info = h('div', { class: 'tiny muted dl-status' }, 'Checking the latest release…');
+  const cards = OSES.map((o) => h('div', { class: 'dl-os' + (o.id === me ? ' me' : '') },
+    o.id === me ? h('span', { class: 'dl-me' }, 'Your system') : null,
+    h('div', { class: 'dl-name' }, o.name), h('div', { class: 'tiny muted' }, o.meta),
+    h('div', { class: 'dl-links' }, o.files.map(([f, label, tag], i) => h('a', { class: 'dl-link' + (i === 0 ? ' main' : ''), href: base + f, target: '_blank', rel: 'noopener', 'data-asset': f }, h('i', { class: 'ic ic-download' }), h('span', { class: 'grow' }, label), h('span', { class: 'tiny dl-tag' }, tag)))),
+    h('div', { class: 'tiny muted' }, o.note)));
+  const body = h('div', { class: 'dl-dialog' },
+    h('div', { class: 'dl-hero' }, h('img', { src: 'img/logo.png' }), h('div', {}, h('h3', {}, 'Lasteast Cut for desktop'), h('p', { class: 'muted' }, 'The same editor as a native app — works offline, opens .lcut projects and saves exports straight to disk.'))),
+    h('div', { class: 'dl-grid' }, cards), info);
+  modal('Download Lasteast Cut', body, [{ label: 'All downloads & install notes', value: 'page' }, { label: 'Close', primary: true }], { wide: true }).then((v) => { if (v === 'page') window.open('download.html', '_blank'); });
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+    if (!r.ok) throw new Error(r.status);
+    const rel = await r.json();
+    const by = new Map(rel.assets.map((a) => [a.name, a]));
+    body.querySelectorAll('[data-asset]').forEach((a) => { const as = by.get(a.dataset.asset); if (as) a.querySelector('.dl-tag').textContent = [a.querySelector('.dl-tag').textContent, (as.size / 1048576).toFixed(0) + ' MB'].filter(Boolean).join(' · '); else a.classList.add('off'); });
+    info.innerHTML = '';
+    info.append(`Latest: ${rel.name || rel.tag_name} · ${new Date(rel.published_at).toLocaleDateString()} · `, h('a', { href: rel.html_url, target: '_blank' }, 'release notes'));
+  } catch { info.textContent = 'Downloads come from GitHub Releases (github.com/' + REPO + ').'; }
 }
 
 // ---------------------------------------------------------------- clipboard
@@ -280,7 +313,7 @@ async function welcome() {
     h('div', { class: 'wl-sec' }, 'Start a new project'),
     h('div', { class: 'fmt-row' }, pick(1920, 1080, 'YouTube 16:9'), pick(1080, 1920, 'Reels / TikTok 9:16'), pick(1080, 1080, 'Square 1:1'), pick(1080, 1350, 'Portrait 4:5'), pick(3840, 2160, '4K UHD')),
     list.length ? [h('div', { class: 'wl-sec' }, 'Recent'), h('div', { class: 'recent' }, list.slice(0, 4).map((p) => h('div', { class: 'rec-row' }, h('b', {}, p.name), h('span', { class: 'tiny muted' }, new Date(p.saved).toLocaleString()), h('span', { class: 'grow' }), h('button', { class: 'btn sm primary', onclick: async () => { document.querySelector('.modal-wrap')?.remove(); await openStored(p.id); } }, 'Open'))))] : null,
-    h('div', { class: 'wl-foot' }, h('button', { class: 'btn', onclick: () => { document.querySelector('.modal-wrap')?.remove(); demoProject(); } }, '✦ Open demo project'), h('button', { class: 'btn', onclick: () => { document.querySelector('.modal-wrap')?.remove(); openProjectFile(); } }, 'Open .lcut file…'), h('span', { class: 'grow' }), h('a', { class: 'tiny', href: 'download.html', target: '_blank' }, 'Get the desktop app ↗')));
+    h('div', { class: 'wl-foot' }, h('button', { class: 'btn', onclick: () => { document.querySelector('.modal-wrap')?.remove(); demoProject(); } }, '✦ Open demo project'), h('button', { class: 'btn', onclick: () => { document.querySelector('.modal-wrap')?.remove(); openProjectFile(); } }, 'Open .lcut file…'), h('span', { class: 'grow' }), window.LC_DESKTOP ? null : h('button', { class: 'btn', onclick: () => { document.querySelector('.modal-wrap')?.remove(); downloadDialog(); } }, h('i', { class: 'ic ic-download' }), 'Download desktop app')));
   modal('Welcome', body, [{ label: 'Skip' }], { wide: true });
 }
 async function demoProject() {

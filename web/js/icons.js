@@ -39,6 +39,7 @@ const I = {
   pause: 'M7 4h3v16H7zM14 4h3v16h-3z',
   save: 'M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7',
   export: 'M12 3v12M7 8l5-5 5 5M5 14v6h14v-6',
+  download: 'M12 3v12M7 10l5 5 5-5M5 19h14',
   'to-start': 'M6 5v14M19 5L9 12l10 7z',
   'prev-frame': 'M15 5l-8 7 8 7',
   'next-frame': 'M9 5l8 7-8 7',
