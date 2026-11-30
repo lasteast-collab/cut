@@ -360,5 +360,8 @@ async function boot() {
   if (!('VideoEncoder' in window)) toast('This browser lacks WebCodecs: editing works, but export needs Chrome/Edge 113+ or the desktop app', 'warn', 9000);
   if (!store.get('noWelcome', false) && !location.hash.includes('nowelcome')) welcome();
   window.LC = { S, bus, ops, seek, commit, importFiles };
+  // used by the desktop shell's close prompt
+  window.LC_isDirty = () => !!S.dirty;
+  window.LC_save = async () => { await saveProject(); return !S.dirty; };
 }
 boot();
