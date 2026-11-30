@@ -1,5 +1,8 @@
 name: Build desktop apps
 
+# Windows + Linux build and publish a release right away.
+# macOS (often slower to get a runner) builds in "Build macOS app" and attaches itself to the same release;
+# until then the previous release's Mac files are carried over so download links never break.
 on:
   push:
     tags: ['v*']
@@ -7,13 +10,14 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -24,8 +28,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Build installers
-        run: npm run dist
+      - run: npm run dist
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
       - uses: actions/upload-artifact@v4
@@ -33,24 +36,37 @@ jobs:
           name: lasteast-cut-${{ matrix.os }}
           path: |
             desktop/dist/*.exe
-            desktop/dist/*.dmg
-            desktop/dist/*.zip
             desktop/dist/*.AppImage
             desktop/dist/*.deb
           if-no-files-found: ignore
 
   release:
     needs: build
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
-      - name: Publish GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
-          name: Lasteast Cut ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
-          make_latest: true
-          files: out/*
+      - name: Pick version
+        id: v
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then echo "tag=${{ github.ref_name }}" >> $GITHUB_OUTPUT; else echo "tag=v1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT; fi
+      - name: Carry over files that weren't rebuilt (e.g. macOS) from the previous release
+        run: |
+          prev=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
+          [ -z "$prev" ] && exit 0
+          for f in Lasteast-Cut-Setup.exe Lasteast-Cut-Portable.exe Lasteast-Cut-linux.AppImage Lasteast-Cut-linux.deb Lasteast-Cut-mac.dmg Lasteast-Cut-mac.zip; do
+            [ -f "out/$f" ] || gh release download "$prev" -p "$f" -D out 2>/dev/null || true
+          done
+          ls -la out
+      - name: Publish release
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" out/* --title "Lasteast Cut ${{ steps.v.outputs.tag }}" --target "${{ github.sha }}" --latest \
+            --notes "Desktop builds of Lasteast Cut. The macOS build is attached by the 'Build macOS app' workflow when it finishes."
+      - name: Start the macOS build for this release
+        run: gh workflow run release-mac.yml -f tag="${{ steps.v.outputs.tag }}" --ref "${{ github.sha }}" || gh workflow run release-mac.yml -f tag="${{ steps.v.outputs.tag }}"
